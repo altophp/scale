@@ -146,6 +146,24 @@ final class ModularScaleTest extends TestCase
     }
 
     #[Test]
+    public function itThrowsOnRatioOfOne(): void
+    {
+        $this->expectException(ScaleException::class);
+        $this->expectExceptionMessage('Ratio multiplier cannot be 1');
+
+        new ModularScale(16.0, 1.0);
+    }
+
+    #[Test]
+    public function itAcceptsRatioBelowOneAsDescendingScale(): void
+    {
+        $scale = new ModularScale(16.0, 0.5);
+
+        $this->assertEquals(8.0, $scale->get(1));
+        $this->assertSame(2, $scale->stepOf(4.0));
+    }
+
+    #[Test]
     public function itThrowsOnNonPositiveStepCalculation(): void
     {
         $scale = new ModularScale();

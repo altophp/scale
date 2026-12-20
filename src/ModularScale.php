@@ -37,6 +37,10 @@ final readonly class ModularScale extends AbstractScale
             throw new ScaleException('Ratio multiplier must be positive.');
         }
 
+        if (1.0 === $multiplier) {
+            throw new ScaleException('Ratio multiplier cannot be 1.');
+        }
+
         $this->multiplier = $multiplier;
     }
 
