@@ -29,7 +29,9 @@ $golden = Scale::golden(16);
 
 `Ratio` includes thirteen established musical and typographic ratios from
 `MinorSecond` (`1.067`) through `Octave` (`2.0`). A positive custom float is
-also accepted.
+also accepted. A ratio of `1` throws `ScaleException`: every step would have
+the same value. A ratio below `1` gives a descending scale: each positive step
+is smaller than the base.
 
 ## Derive another scale
 
