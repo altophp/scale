@@ -125,6 +125,15 @@ final class ModularScaleTest extends TestCase
     }
 
     #[Test]
+    public function itThrowsOnNegativeBase(): void
+    {
+        $this->expectException(ScaleException::class);
+        $this->expectExceptionMessage('Base must be positive');
+
+        new ModularScale(-16.0, 1.25);
+    }
+
+    #[Test]
     public function itThrowsOnInvalidRangeSteps(): void
     {
         $scale = new ModularScale();
