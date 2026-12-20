@@ -9,6 +9,8 @@ value = base × ratio ^ step
 Use it when each step should be proportionally larger or smaller than the
 previous one.
 
+The base must be positive: zero or a negative base throws `ScaleException`.
+
 ```php
 use Alto\Scale\Ratio;
 use Alto\Scale\Scale;

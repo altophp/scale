@@ -32,6 +32,10 @@ final readonly class ModularScale extends AbstractScale
             throw new ScaleException('Base cannot be zero.');
         }
 
+        if ($this->base < 0) {
+            throw new ScaleException('Base must be positive.');
+        }
+
         $multiplier = Ratio::resolve($this->ratio);
         if ($multiplier <= 0) {
             throw new ScaleException('Ratio multiplier must be positive.');
