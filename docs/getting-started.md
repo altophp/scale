@@ -1,7 +1,12 @@
 # Getting started
 
-Create spacing tokens separated by eight units. After [installation](installation.md),
-save this complete script as `spacing.php` beside `vendor/`:
+This tour builds spacing tokens eight units apart, then aligns a value that
+falls between two of them.
+
+## Build the tokens
+
+Save this script as `spacing.php` next to `vendor/`, then run
+`php spacing.php`:
 
 ```php
 <?php
@@ -12,36 +17,37 @@ use Alto\Scale\Scale;
 
 $spacing = Scale::linear(base: 0, increment: 8);
 
-printf("%g\n%g\n", $spacing->get(1), $spacing->get(3));
 foreach ($spacing->range(1, 4) as $step => $value) {
-    printf("%d: %g\n", $step, $value);
+    echo "space-$step: {$value}px\n";
 }
 ```
 
-Run `php spacing.php`. It prints:
-
 ```text
-8
-24
-1: 8
-2: 16
-3: 24
-4: 32
+space-1: 8px
+space-2: 16px
+space-3: 24px
+space-4: 32px
 ```
 
-## Align an existing value
+`range()` returns the steps from the first number to the second, both
+included, keyed by step.
 
-Using the same `$spacing` object:
+## Align a value
+
+A design uses 30 pixels somewhere. `stepOf()` finds the nearest step, and
+`snap()` returns its value:
 
 ```php
-printf("Step: %d; value: %g\n", $spacing->stepOf(30), $spacing->snap(30));
+// Continued from the previous snippet.
+
+echo $spacing->stepOf(30), "\n";
+echo $spacing->snap(30), "\n";
 ```
 
-This prints `Step: 4; value: 32`. `get()` reads one step; `range()` includes
-both endpoints and preserves step numbers as keys. Iterating a scale directly
-yields steps 0 through 10.
+```text
+4
+32
+```
 
-Choose a progression from [Scales](scales.md). The common operations
-do not imply identical domains: modular lookup needs positive values, while
-linear spacing can cross zero. To work with an existing collection, continue
-with [Guessing](guessing.md) or [Linting](linting.md).
+[Scales](scales.md) shows the other progressions, and [Lint values](linting.md)
+checks a whole list of values at once.

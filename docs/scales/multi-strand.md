@@ -1,29 +1,43 @@
 # Multi-strand scales
 
-A multi-strand scale interleaves several positive bases that share one modular
-ratio. Use it when two or more families of values must grow together without
-collapsing into one progression.
+A multi-strand scale interleaves several bases that share one ratio, so two
+families of values grow together: body sizes from 16 and caption sizes from
+12, say.
 
 ```php
 use Alto\Scale\Ratio;
 use Alto\Scale\Scale;
 
-$scale = Scale::strands(
-    bases: [12, 16],
-    ratio: Ratio::PerfectFifth,
-);
+$sizes = Scale::strands(bases: [16, 12], ratio: Ratio::PerfectFifth);
 
-$scale->range(0, 5);
-// [12.0, 16.0, 18.0, 24.0, 27.0, 36.0]
+echo implode(', ', $sizes->range(0, 5)), "\n";
 ```
 
-The bases are filtered to positive values, deduplicated, and sorted before
-steps are assigned. Their original array order is therefore not significant.
+```text
+12, 16, 18, 24, 27, 36
+```
+
+The steps take each base in increasing order, then multiply by the ratio and
+start again: 12, 16, then 12 × 1.5 = 18 and 16 × 1.5 = 24.
+
+The scale keeps the positive bases only, without duplicates, sorted: the
+order of the array changes nothing. Lookup returns the step of the closest
+value across all strands:
 
 ```php
-$scale->stepOf(25); // 3
-$scale->snap(25);   // 24.0
+// Continued from the previous snippet.
+
+echo $sizes->stepOf(25), "\n";
+echo $sizes->snap(25), "\n";
 ```
 
-The ratio must be greater than `1.0`, and at least one positive base must
-remain. Invalid input raises `ScaleException`.
+```text
+3
+24
+```
+
+- The ratio defaults to `Ratio::MajorThird` and must be greater than 1.
+- At least one base must be positive.
+
+Both throw `ScaleException` otherwise. Lookup returns step 0 for a value that
+is zero or negative.

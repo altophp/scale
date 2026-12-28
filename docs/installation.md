@@ -1,26 +1,34 @@
 # Installation
 
-ALTO Scale requires PHP 8.4 or later and has no runtime dependencies.
+ALTO Scale needs PHP 8.4 or later, with no extension and no other Composer
+package.
+
+## Requirements
+
+- PHP 8.4 or later.
+
+## Install the package
 
 ```bash
 composer require alto/scale
 ```
 
-## Verify the installation
+## Verify
 
-```php
-<?php
-
-require __DIR__.'/vendor/autoload.php';
-
-use Alto\Scale\Scale;
-
-$scale = Scale::linear(base: 0, increment: 8);
-
-echo $scale->get(3);
+```bash
+composer show alto/scale
 ```
 
-The script prints `24`.
+Then read one step of a scale:
 
-Invalid bases, ratios, increments, ranges, or datasets raise
-`Alto\Scale\Exception\ScaleException`.
+```php
+use Alto\Scale\Scale;
+
+echo Scale::linear(base: 0, increment: 8)->get(3);
+```
+
+```text
+24
+```
+
+When this works, continue with [Getting started](getting-started.md).
