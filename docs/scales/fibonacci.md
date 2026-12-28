@@ -1,29 +1,47 @@
 # Fibonacci scales
 
-A Fibonacci scale generates the familiar integer sequence and applies an
-optional positive multiplier.
+A Fibonacci scale follows the Fibonacci sequence, each value the sum of the
+two before it, times an optional multiplier.
 
 ```php
 use Alto\Scale\Scale;
 
-$sequence = Scale::fibonacci();
-
-$values = Scale::fibonacci()->range(0, 8);
-// [0.0, 1.0, 1.0, 2.0, 3.0, 5.0, 8.0, 13.0, 21.0]
+echo implode(', ', Scale::fibonacci()->range(0, 8));
 ```
 
-Use a multiplier when the sequence represents a larger unit:
+```text
+0, 1, 1, 2, 3, 5, 8, 13, 21
+```
+
+With a multiplier, the sequence counts in a larger unit:
 
 ```php
+use Alto\Scale\Scale;
+
 $rhythm = Scale::fibonacci(multiplier: 4);
 
-$rhythm->get(5);    // 20.0
-$rhythm->stepOf(19); // 5
-Scale::fibonacci(multiplier: 4)->snap(19); // 20.0
+echo $rhythm->get(5), "\n";
+echo $rhythm->stepOf(19), "\n";
+echo $rhythm->snap(19), "\n";
 ```
 
-Negative steps follow the negafibonacci sequence. Lookup of a non-positive
-value returns step zero.
+```text
+20
+5
+20
+```
 
-The implementation uses Binet's formula and rounds to Fibonacci integers
-before applying the multiplier. The multiplier must be positive.
+Negative steps follow the negafibonacci sequence, with alternating signs:
+
+```php
+use Alto\Scale\Scale;
+
+echo implode(', ', Scale::fibonacci()->range(-5, -1));
+```
+
+```text
+5, -3, 2, -1, 1
+```
+
+Lookup returns step 0 for a value that is zero or negative. The multiplier
+must be positive: `Scale::fibonacci(0)` throws `ScaleException`.

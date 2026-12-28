@@ -14,113 +14,46 @@ Strict mathematical scales for typography, spacing, grids, and rhythmic design s
   <a href="https://github.com/sponsors/smnandre"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/smnandre?logo=githubsponsors&amp;logoColor=00B7FF&amp;label=%20Sponsor&amp;labelColor=050608&amp;color=00B7FF"></a>
 </p>
 
-ALTO Scale turns a mathematical progression into predictable design values. Build modular,
-linear, Fibonacci, or multi-strand scales through one small API, then generate ranges, snap
-arbitrary values, infer an existing scale, or lint a collection.
-
-```php
-use Alto\Scale\Scale;
-
-$type = Scale::majorThird(16);
-
-$type->range(-1, 2);
-// [-1 => 12.8, 0 => 16.0, 1 => 20.0, 2 => 25.0]
-```
-
-The package has no runtime dependencies. Every scale implements the same typed interface and the
-codebase is checked at PHPStan's maximum level.
+ALTO Scale turns a progression into the values of a design system: type
+sizes, spacing, grid steps. It reads modular, linear, Fibonacci, and
+multi-strand scales through one API, guesses the scale behind existing
+values, and checks a list of values against a scale.
 
 ## Installation
-
-Install ALTO Scale with Composer:
 
 ```bash
 composer require alto/scale
 ```
 
-ALTO Scale requires PHP 8.4 or later.
+ALTO Scale requires PHP 8.4 or later, with no other Composer package.
 
 ## Quick Start
 
-Create a scale through the `Scale` facade and request the values needed by your design system:
-
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Alto\Scale\Scale;
 
-$spacing = Scale::linear(base: 0, increment: 8);
+$type = Scale::majorThird(16);
 
-printf("step 3: %g; snapped: %g\n", $spacing->get(3), $spacing->snap(19));
+echo json_encode($type->range(-1, 2)), "\n";
+echo $type->snap(19.8), "\n";
 ```
 
-The example prints `step 3: 24; snapped: 16`.
-
-All scales expose `get()`, `stepOf()`, `snap()`, and `range()` and can be iterated over steps zero
-through ten.
+```text
+{"-1":12.8,"0":16,"1":20,"2":25}
+20
+```
 
 ## Documentation
 
 - [Installation](docs/installation.md)
 - [Getting started](docs/getting-started.md)
-- [Scales](docs/scales.md)
-- [Guessing](docs/guessing.md)
-- [Linting](docs/linting.md)
-
-The [documentation index](docs/index.md) lists these pages in site navigation
-order.
-
-## Scale Types
-
-| Scale | Progression | Typical use |
-| --- | --- | --- |
-| Modular | Multiply by one ratio | Type sizes and proportional spacing |
-| Linear | Add one increment | Baseline grids and fixed spacing |
-| Fibonacci | Follow Fibonacci numbers | Integer rhythms and counts |
-| Multi-strand | Interleave modular scales | Multiple coordinated bases |
-
-Named constructors provide common ratios:
-
-```php
-$type = Scale::majorThird(16);
-$display = Scale::perfectFifth(48);
-$golden = Scale::golden(1);
-```
-
-Custom ratios are available through `Scale::modular()`. See the
-[scale guide](docs/scales.md) for every progression and its constraints.
-
-## Guessing
-
-Infer a modular scale from existing positive values and align the originals to it:
-
-```php
-use Alto\Scale\ScaleGuesser;
-
-$values = [15.9, 20.1, 24.8, 31.5];
-$guesser = new ScaleGuesser(tolerance: 0.05);
-
-$scale = $guesser->guess($values);
-$aligned = $guesser->align($values, $scale);
-```
-
-Read [Guessing a scale](docs/guessing.md) for the estimation rules and limitations.
-
-## Linting
-
-Audit values against a known scale and normalize deviations:
-
-```php
-use Alto\Scale\Scale;
-use Alto\Scale\ScaleLinter;
-
-$linter = new ScaleLinter(Scale::linear(0, 8));
-
-$report = $linter->lint([8, 15, 24]);
-$fixed = $linter->fix([8, 15, 24]); // [8.0, 16.0, 24.0]
-```
-
-Read [Linting values](docs/linting.md) for the report format and inferred-scale behavior. The
-[complete documentation](docs/index.md) also covers installation, shared operations, and each scale
-type.
+- [Scales](docs/scales.md): modular, linear, Fibonacci, multi-strand
+- [Guess a scale](docs/guessing.md)
+- [Lint values](docs/linting.md)
 
 ## Contributing
 

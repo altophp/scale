@@ -1,32 +1,41 @@
 # Linear scales
 
-A linear scale adds the same increment at every step:
-
-```text
-value = base + step × increment
-```
-
-Use it for baseline grids, fixed spacing systems, and other arithmetic
-progressions.
+A linear scale adds the same increment at every step: the scale of baseline
+grids and fixed spacing.
 
 ```php
 use Alto\Scale\Scale;
 
 $grid = Scale::linear(base: 0, increment: 8);
 
-$values = Scale::linear(base: 0, increment: 8)->range(-1, 4);
-// [-1 => -8.0, 0 => 0.0, 1 => 8.0, 2 => 16.0, 3 => 24.0, 4 => 32.0]
+echo json_encode($grid->range(-1, 4));
 ```
 
-Unlike logarithmic scales, a linear scale can contain zero and negative
+```json
+{"-1":-8,"0":0,"1":8,"2":16,"3":24,"4":32}
+```
+
+Step `n` is `base + n × increment`. A linear scale holds zero and negative
 values.
 
+Lookup rounds to the nearest step, and a value exactly between two steps
+goes to the step away from the base:
+
 ```php
-$grid->stepOf(19); // 2
-$grid->snap(19);   // 16.0
+use Alto\Scale\Scale;
+
+$grid = Scale::linear(base: 0, increment: 8);
+
+echo $grid->stepOf(19), ' ', $grid->snap(19), "\n";
+echo $grid->stepOf(20), ' ', $grid->snap(20), "\n";
+echo $grid->stepOf(-12), ' ', $grid->snap(-12), "\n";
 ```
 
-Nearest-step lookup uses normal rounding. Values exactly between two steps
-follow PHP's default half-up rounding.
+```text
+2 16
+3 24
+-2 -16
+```
 
-The increment must be positive. An invalid increment raises `ScaleException`.
+The increment must be positive: `Scale::linear(0, 0)` throws
+`ScaleException`.
