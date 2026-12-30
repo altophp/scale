@@ -112,7 +112,7 @@ bool(false)
 argument, `epsilon` (float, `0.001`), sets how far from a whole step the
 distance may be.
 
-## Limits and failures
+## Positive values
 
 - A modular scale looks up positive values only: `stepOf()` and `snap()`
   throw `ScaleException` for zero or a negative value.

@@ -57,7 +57,7 @@ echo implode(', ', (new ScaleGuesser())->align($values, Scale::majorThird(16)));
 16, 20, 0, 25, 31.25
 ```
 
-## Limits and failures
+## Input values
 
 - Guessing needs two different positive values; it throws `ScaleException`
   with fewer.
